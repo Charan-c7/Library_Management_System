@@ -28,18 +28,24 @@ public class AdminController
         return "AdminLogin";  // JSP/HTML for login form
     }
     
+    @RequestMapping("/admindashboardpage")
+    public String adminDashboard()
+    {
+    	return "AdminDashboard";
+    }
+    
     @PostMapping("/adminlogin")
     public String adminLogin(String emailid, String password,Model model) {
 
         if (adminService.adminLogin(emailid, password)) {
-            List<BookDetails> allBookDetails = bookService.getAllBookDetails();
-            model.addAttribute("allbookdetails", allBookDetails);
-            return "DisplayAllBookDetails"; 
+            
+            return "AdminDashboard"; 
         } else {
             model.addAttribute("error", "Invalid Admin Credentials");
             return "AdminLogin";
         }
     }
+
     @PostMapping("/user/filterbookdetails")
 	public String filterBookDetails(String filterrequest,Model model)
 	{

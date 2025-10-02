@@ -1,21 +1,101 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>Add Book Details</title>
+<style>
+    html, body {
+        height: 100%;
+        margin: 0px;
+        padding: 0px;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #e0f7fa, #e1bee7);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        text-align: center;
+        color: #4a148c;
+        margin-bottom: 20px;
+    }
+
+    .form1 {
+        background: white;
+        padding: 30px;
+        width: 400px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        box-sizing: border-box;
+    }
+
+    input[type="text"], input[type="number"] {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 20px;
+        border: 2px solid #4a148c;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        padding: 12px;
+        background-color: #4a148c;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #7b1fa2;
+    }
+
+    .home-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 12px 18px;
+        background-color: #4a148c;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 16px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        transition: background 0.3s;
+    }
+
+    .home-btn:hover {
+        background-color: #7b1fa2;
+    }
+</style>
 </head>
 <body>
-	<center>
-	<h1>Add Book Details</h1>
-	<form action="/book/bookdetails" method="post">
-		<input type="text" name="title" placeholder="Title"><br><br>
-		<input type="text" name="author" placeholder="Author"><br><br>
-		<input type="text" name="genre" placeholder="Genre"><br><br><br>
-		<input type="text" name="language" placeholder="Language"><br><br>
-		<input type="text" name="noofpages" placeholder="No.Of Pages"><br><br>
-		<input type="text" name="price" placeholder="Price"><br><br>
-		<input type="submit">
-	</form>
-</center>
+
+    <h1>➕ Add Book Details</h1>
+
+    <form action="/book/bookdetails" method="post" class="form1">
+        <input type="text" name="title" placeholder="Book Title" required>
+        <input type="text" name="author" placeholder="Author" required>
+        <input type="text" name="genre" placeholder="Genre" required>
+        <input type="text" name="language" placeholder="Language" required>
+        <input type="number" name="noofpages" placeholder="No. of Pages" required>
+        <input type="number" name="price" placeholder="Price" required step="0.01">
+        <input type="submit" value="Add Book">
+    </form>
+
+    <form action="/admin/admindashboardpage" method="get">
+        <button type="submit" class="home-btn">Back</button>
+    </form>
+
 </body>
-</html>q
+</html>
