@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>📚 Library Management - All Books</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #e0f7fa, #e1bee7);
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #4a148c;
+        margin-bottom: 30px;
+    }
+
+    /* Flex container for search + reload */
+    .search-container {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        margin-bottom: 20px;
+        margin-left: 32%;
+    }
+
+    /* Search bar styling */
+    .search-form input[type="text"] {
+        width: 300px;
+        padding: 8px;
+        border: 2px solid #4a148c;
+        border-radius: 20px;
+        outline: none;
+    }
+
+    .search-form input[type="submit"] {
+        padding: 8px 16px;
+        background-color: #4a148c;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        margin-left: 10px;
+        transition: background 0.3s;
+    }
+
+    .search-form input[type="submit"]:hover {
+        background-color: #7b1fa2;
+    }
+
+    /* Reload button styling */
+    .reload-form button {
+        font-size: 24px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .reload-form button:hover {
+        transform: rotate(90deg);
+    }
+
+    /* Table styling */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: center;
+    }
+
+    th {
+        background-color: #6a1b9a;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f3e5f5;
+    }
+
+    tr:hover {
+        background-color: #ede7f6;
+    }
+
+    /* Button styling */
+    .btn {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+
+    .btn-delete {
+        background-color: #e53935;
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background-color: #b71c1c;
+    }
+
+    .btn-update {
+        background-color: #1e88e5;
+        color: white;
+    }
+
+    .btn-update:hover {
+        background-color: #0d47a1;
+    }
+</style>
+</head>
+<body>
+
+<h1>📚 Library Management - All Books</h1>
+
+<div class="search-container">
+    <!-- Search form -->
+    <form action="/book/user/filterbookdetails" method="post" class="search-form">
+        <input type="text" name="filterrequest" placeholder="Search books...">
+        <input type="submit" value="Search">
+    </form>
+
+    <!-- Reload button -->
+    <form action="/book/displaybookdetailspage" method="get" class="reload-form">
+        <button type="submit">🔄</button>
+    </form>
+</div>
+
+<!-- Book Table -->
+<table>
+    <tr>
+        <th>Book Name</th>
+        <th>Book Author</th>
+        <th>Book Category</th>
+        <th>Book Language</th>
+        <th>Number Of Pages</th>
+        <th>Book Price</th>
+        <th>Delete</th>
+        <th>Update</th>
+    </tr>
+    <tr th:each="bookdetails : ${allbookdetails}">
+        <td th:text="${bookdetails.title}"></td>
+        <td th:text="${bookdetails.author}"></td>
+        <td th:text="${bookdetails.genre}"></td>
+        <td th:text="${bookdetails.language}"></td>
+        <td th:text="${bookdetails.noofpages}"></td>
+        <td th:text="${bookdetails.price}"></td>
+        <td>
+            <form action="/book/deletebook" method="post">
+                <input type="hidden" name="bookid" th:value="${bookdetails.bookid}">
+                <input type="submit" class="btn btn-delete" value="Delete">
+            </form>
+        </td>
+        <td>
+            <form action="/book/editbook" method="get">
+                <input type="hidden" name="bookid" th:value="${bookdetails.bookid}">
+                <input type="submit" class="btn btn-update" value="Update">
+            </form>
+        </td>
+    </tr>
+</table>
+<form action="/homepage" method="get" style="position: fixed; bottom: 20px; right: 20px;">
+    <button type="submit" style="
+        padding: 12px 18px;
+        background-color: #4a148c;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 16px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        transition: background 0.3s;
+    ">
+        🏠 Home
+    </button>
+</form>
+
+</body>
+</html>
